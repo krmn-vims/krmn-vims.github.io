@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProFence | Professional Fence Installation</title>
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --primary: #2c5f2d;
+      --primary-dark: #1e4620;
+      --secondary: #97bc62;
+      --accent: #ffc107;
+      --dark: #333;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --white: #fff;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: var(--white);
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .logo span { color: var(--accent); }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      font-weight: 500;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+    nav a:hover::after { width: 100%; }
+
+    .header-contacts {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .phone {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .btn {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.75rem 1.5rem;
+      border-radius: 5px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    .btn-accent:hover {
+      background: #e0a800;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('./static/img/IMG-20250807-WA0054.jpg') center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 2rem;
+      margin-top: 70px;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== FEATURES BANNER ===== */
+    .features {
+      background: var(--light);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .section-title p {
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .service-img {
+      height: 200px;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+    }
+    .service-content {
+      padding: 1.5rem;
+    }
+    .service-content h3 {
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+/* ===== ABOUT SECTION - MOBILE OPTIMIZED ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start; /* Better alignment on mobile */
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.stat {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.stat div:last-child {
+  font-size: 0.95rem;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+/* Image placeholder styling */
+.about-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.placeholder-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+/* ===== MOBILE RESPONSIVE FIXES ===== */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-content {
+    order: 2; /* Text below image on tablet */
+  }
+
+  .about-image {
+    order: 1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr; /* Keep 2 columns on mobile for stats */
+    gap: 0.5rem;
+  }
+
+  .stat {
+    padding: 1rem 0.75rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .stat div:last-child {
+    font-size: 0.85rem;
+  }
+
+  .image-placeholder {
+    aspect-ratio: 16/10;
+    padding: 1rem;
+  }
+
+  .placeholder-icon {
+    font-size: 3rem;
+  }
+
+  .placeholder-text {
+    font-size: 1rem;
+  }
+
+  .section-title h2 {
+    font-size: 1.75rem;
+  }
+
+  .section-title p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 380px) {
+  .about-stats {
+    grid-template-columns: 1fr; /* Stack stats on very small screens */
+  }
+
+  .stat-number {
+    font-size: 1.4rem;
+  }
+}
+
+    /* ===== PRICE CALCULATOR ===== */
+    .calculator {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      padding: 5rem 2rem;
+    }
+    .calculator .section-title h2 {
+      color: var(--white);
+    }
+    .calculator .section-title p {
+      color: rgba(255,255,255,0.9);
+    }
+    .calculator-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 15px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .calc-input-group {
+      margin-bottom: 1.5rem;
+    }
+    .calc-input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .calc-input-group input,
+    .calc-input-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .calc-input-group input:focus,
+    .calc-input-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .calc-range {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .calc-range input[type="range"] {
+      flex: 1;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #ddd;
+      border-radius: 3px;
+      outline: none;
+    }
+    .calc-range input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .range-value {
+      min-width: 80px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+    }
+    .calc-result {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .calc-result h3 {
+      color: var(--gray);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .price-display {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 1rem 0;
+    }
+    .price-range {
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .price-breakdown {
+      text-align: left;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #ddd;
+    }
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+      color: var(--gray);
+    }
+    .breakdown-item:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--primary);
+    }
+
+    /* ===== PHOTO GALLERY ===== */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.5rem;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 1.5rem;
+      transform: translateY(100%);
+      transition: var(--transition);
+    }
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    .gallery-overlay h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    .gallery-overlay p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-caption {
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover {
+      color: var(--accent);
+      transform: rotate(90deg);
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      padding: 1rem;
+      transition: var(--transition);
+      user-select: none;
+    }
+    .lightbox-nav:hover {
+      color: var(--accent);
+    }
+    .lightbox-prev { left: -80px; }
+    .lightbox-next { right: -80px; }
+    .lightbox-counter {
+      position: absolute;
+      bottom: -40px;
+      color: white;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ===== PROCESS ===== */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      counter-reset: step;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+      padding-top: 3rem;
+    }
+    .process-step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+    .process-step h4 {
+      margin: 1rem 0 0.5rem;
+      color: var(--primary);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--light);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-form {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .contact-info h4 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    .contact-info p {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 3rem 2rem 1rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .footer-col h4 {
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid #555;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .about-grid, .contact-grid, .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+      nav ul {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+      }
+      nav ul.active {
+        left: 0;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      .calculator-container {
+        padding: 2rem 1.5rem;
+      }
+      .price-display {
+        font-size: 2.5rem;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* Gallery filter animation */
+    .gallery-item.hide {
+      display: none;
+    }
+    .gallery-item.show {
+      animation: fadeInUp 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">Наз<span>вание</span></a>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-contacts">
+        <a href="tel:+79832047310" class="phone">📞 +7 (983) 204-7310</a>
+        <button class="btn btn-accent" onclick="scrollToContact()">Оставить заявку</button>
+        <div class="mobile-toggle" onclick="toggleMenu()">☰</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-content animate">
+      <h1>Заборы В Красноярске и Крае!</h1>
+      <p>Мы компанияуслуги полного цикла, берем на себя все этапы работы, от первой консультации до полной установки забора под ключ, освобождая вас от лишних забот.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-accent" onclick="scrollToCalculator()">Прикинуть стоимость</button>
+        <button class="btn btn-outline" onclick="document.querySelector('#gallery').scrollIntoView({behavior:'smooth'})">Посмотреть реализованные проекты</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES BANNER ===== -->
+  <!-- <div class="features">
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-icon">✓</span> Licensed & Insured</div>
+      <div class="feature-item"><span class="feature-icon">✓</span> Free On-Site Estimates</div>
+      <div class="feature-item"><span class="feature-icon">✓</span> 10-Year Warranty</div>
+      <div class="feature-item"><span class="feature-icon">✓</span> Local Family Owned</div>
+    </div>
+  </div> -->
+
+  <!-- ===== PRICE CALCULATOR ===== -->
+  <section class="calculator" id="calculator">
+    <div class="section-title">
+      <h2>Калькулятор стоимости</h2>
+      <p>Посчитайте во сколько Вам обойдется забор. В стоимость включены материалы и работы.</p>
+    </div>
+
+    <div class="calculator-container">
+      <div class="calculator-grid">
+        <div>
+          <div class="calc-input-group">
+            <label for="fenceType">Тип забора</label>
+            <select id="fenceType" onchange="calculatePrice()">
+              <option value="euro">евроштакетник</option>
+              <option value="prof">профнастил</option>
+              <option value="ddd">сетка 3D</option>
+              <option value="rab">сетка Рабица</option>
+              <option value="rabeco">сетка Рабица (эконом)</option>
+            </select>
+          </div>
+
+          <!-- <div class="calc-input-group">
+            <label for="fenceHeight">Высота забора</label>
+            <select id="fenceHeight" onchange="calculatePrice()">
+              <option value="1" selected>1 м</option>
+              <option value="2">2 м</option>
+              <option value="3">3 м</option>
+            </select>
+          </div> -->
+
+          <div class="calc-input-group">
+            <label>Длина забора</label>
+            <div class="calc-range">
+              <input type="range" id="linearLength" min="50" max="1000" value="150" step="10" oninput="updateRangeValue(); calculatePrice()">
+              <span class="range-value" id="linearLengthValue">150 м</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="calc-input-group">
+            <label for="numGates">Ворота</label>
+            <select id="numGates" onchange="calculatePrice()">
+              <option value="0" selected>Без ворот</option>
+              <option value="95000">Ворота откатные</option>
+              <option value="125000">Ворота откатные с автоматикой</option>
+              <option value="55000">Ворота распашные</option>
+            </select>
+          </div>
+
+          <!-- <div class="calc-input-group">
+            <label for="terrain">Terrain Type</label>
+            <select id="terrain" onchange="calculatePrice()">
+              <option value="1">Level ground (Standard)</option>
+              <option value="1.15">Slight slope (+15%)</option>
+              <option value="1.3">Steep slope (+30%)</option>
+              <option value="1.2">Rocky/hard soil (+20%)</option>
+            </select>
+          </div> -->
+
+          <div class="calc-input-group">
+            <label for="removeOld">Нужен ли демонтаж старого забора</label>
+            <select id="removeOld" onchange="calculatePrice()">
+              <option value="0">Нет</option>
+              <option value="1000">Да (1000/м)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <h3>Приблизительная стоимость</h3>
+        <div class="price-display" id="totalPrice">0</div>
+        <div class="price-range" id="priceRange">Основана на средней цене</div>
+
+        <div class="price-breakdown">
+          <div class="breakdown-item">
+            <span>Материалы:</span>
+            <span id="materialCost">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Изготовление и установка:</span>
+            <span id="laborCost">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Ворота:</span>
+            <span id="gatesCost">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Дополнительные услуги:</span>
+            <span id="additionalCost">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>ИТОГО:</span>
+            <span id="finalTotal">0</span>
+          </div>
+        </div>
+
+        <button class="btn btn-accent" style="margin-top: 2rem; width: 100%;" onclick="scrollToContact()">
+          Связаться с нами
+        </button>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--gray);">
+          * Цена носит информативный характер и может измениться как в большую, так и меньшую сторону. Многое зависит от состояния участка, наличия материалов и чего-то еще.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="section-title">
+      <h2>Наши услуги</h2>
+      <p>Мы предлагаем комплексные решения по ограждению, разработанные с учетом потребностей вашего участка и бюджета</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate">
+        <div class="service-img">🪵</div>
+        <div class="service-content">
+          <h3>Забор из профнастила — от 3 200 ₽/м</h3>
+          <p>Надёжная глухая стена. Скрывает участок от пыли и чужих глаз. Красивый, долговечный, не требует покраски. Идеален для дома и дачи.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-1">
+        <div class="service-img">⚙️</div>
+        <div class="service-content">
+          <h3>Забор из евроштакетника — от 4 200 ₽/м</h3>
+          <p>Аккуратный и «дышащий». Стильные металлические планки, которые не выгорают. Участок проветривается, но остается под защитой. Выглядит дорого и современно.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-2">
+        <div class="service-img">🔩</div>
+        <div class="service-content">
+          <h3>Забор из сетки Рабица — от 2 400 ₽/м</h3>
+          <p>Солнце и воздух. Самый бюджетный вариант, чтобы быстро «обозначить» границы. Не затеняет грядки. Ставим за один день.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚧</div>
+        <div class="service-content">
+          <h3>Забор из сетки 3D — от 3 000 ₽/м</h3>
+          <p>Красивая прочность. Сетка в виде жестких панелей с объемным рисунком. Не провисает, не гнется. Смотрится аккуратно и современно. Вечный хит для коттеджных поселков.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Забор из сетки Рабица (эконом) — от 1 900 ₽/м</h3>
+          <p>Самый низкий прайс. Да, мы нашли способ еще дешевле! Для временного ограждения или стройки. Цена минимальная, качество — наше.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Каркас из проф трубы — от 2 400 ₽/м</h3>
+          <p>Только основа. Если вы хотите сэкономить и обшить забор сами, мы сварим вам мощный каркас из профильной трубы. Толстый металл, ровные швы.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Ворота откатные — от 95 000 ₽</h3>
+          <p>Экономия места. Отъезжают вдоль забора, не мешают заезду. Для узких въездов — лучшее решение. Сделаем под ваш проем.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Ворота откатные с автоматикой — от 125 000 ₽</h3>
+          <p>Заезд без выхода из машины. Нажали кнопку на ключе — ворота сами открылись. Никакого дождя и снега. Управление + удобство «под ключ».</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Ворота распашные — от 55 000 ₽</h3>
+          <p>Классика жанра. Надежные, простые, привычные. Подходят для любых столбов. Дешевле откатных, но нуждаются в свободном месте перед участком.</p>
+        </div>
+      </div>
+      <div class="service-card animate delay-3">
+        <div class="service-img">🚪</div>
+        <div class="service-content">
+          <h3>Установка столбов - от 1 500 Р/шт</h3>
+          <p>Основа надежного забора. Бетонируем, забиваем или бурим под ключ. Строго по уровню, с учетом глубины промерзания. Столбы не поведут ни через год, ни через десять. Быстро и на совесть.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHOTO GALLERY ===== -->
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Что мы предлагаем</h2>
+      <p></p>
+    </div>
+
+    <div class="gallery-filters">
+      <button class="filter-btn active" onclick="filterGallery('all')">Всё</button>
+      <button class="filter-btn" onclick="filterGallery('fences')">Заборы</button>
+      <button class="filter-btn" onclick="filterGallery('gates')">Ворота</button>
+      <button class="filter-btn" onclick="filterGallery('materials')">Материалы</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Gallery items will be populated by JavaScript -->
+    </div>
+  </section>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+      <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#10094;</span>
+      <span class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#10095;</span>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>Почему нужно выбрать нашу компанию?</h2>
+    <p>Более 10 лет опыта в производствте и монтаже заборов в нашем регионе! Работаем в радиусе 150км от города.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-content animate">
+      <p>Мы обладаем многолетним опытом в производстве и установке различных типов заборов. У нас есть современное оборудование, производственный цех и высококвалифицированный персонал. Поэтому, мы гарантируем, что установка забора будет выполнена качественно.</p>
+      <p>Мы располагаем двумя офисами продаж, расположенными на правом и левом берегу. Наша цель-гарантировать идеальный результат и предоставить нашим клиентам наивысшее качество. Цена на забор под ключ от нашей компании, является самым выгодным предложением на рынке.</p>
+
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">ХХХ+</div>
+          <div>Проектов завершено</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">ХХ%</div>
+          <div>Положительных отзывов от наших клентов</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10+</div>
+          <div>Лет опыта</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">ХХ лет</div>
+          <div>Гарантия на выполненные работы</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image animate delay-1">
+      <div class="image-placeholder">
+        <span class="placeholder-icon">👷</span>
+        <span class="placeholder-text">Наша команда в деле (фото с производства/объекта)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process">
+    <div class="section-title">
+      <h2>Как мы работаем</h2>
+      <p>Простой, прозрачный процесс от первой консультации до окончания работ.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step animate">
+        <h4>Бесплатная консультация</h4>
+        <p>Позвоните нам или заполните форму ниже. Мы обсудим Ваши потребности и запланируем визит на объект.</p>
+      </div>
+      <div class="process-step animate delay-1">
+        <h4>Выезд замерщика</h4>
+        <p>Наш специалист посетит Ваш участок для осмотра, осуществит необходимые замеры и посоветует возможные варианты(?).</p>
+      </div>
+      <div class="process-step animate delay-2">
+        <h4>Детальная смета</h4>
+        <p>Предоставим расчеты, сделаем финансовое предложение(?) с возможными вариантами заборов, согласуем временные рамки.</p>
+      </div>
+      <div class="process-step animate delay-3">
+        <h4>Профессиональная установка</h4>
+        <p>Наша команда установит новый забор наилучшим образом, с минимальными хлопотами для Вас.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>Готовы оставить заявку на свой новый забор?</h2>
+      <p>Свяжитесь с нами.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form animate" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон *</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Адрес электронной почты</label>
+          <input type="email" id="email">
+        </div>
+        <div class="form-group">
+          <label for="service">Что Вас интересует</label>
+          <select id="service">
+            <option value="">Выберите вариант...</option>
+            <option>Забор</option>
+            <option>Ворота / калитки</option>
+            <option>Ремонт / замена</option>
+            <option>Материалы</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Опишите </label>
+          <textarea id="message" placeholder="Опишите требования..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Отправить заявку</button>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+          <!-- 🔒 Your information is secure. We never share your data. -->
+        </p>
+      </form>
+
+      <div class="contact-info animate delay-1">
+        <h4>📍 Район работ</h4>
+        <p>В Красноярске и Крае (до 150км от города).</p>
+
+        <h4 style="margin-top: 1.5rem;">📞 Контакты</h4>
+        <p><strong>Телефон:</strong> <a href="tel:+79832047310">+7 (983) 204-7310</a></p>
+        <p><strong>Телефон:</strong> <a href="tel:+79960568909">+7 (996) 056-8909</a></p>
+        <p><strong>Email:</strong> <a href="mailto:info@XXXmail.ru">info@XXXmail.ru</a></p>
+        <p><strong>Часы работы:</strong> пн-вс 0900-2100</p>
+
+        <h4 style="margin-top: 1.5rem;">✅ Почему клиенты доверяют нам</h4>
+        <ul style="margin-left: 1.2rem;">
+          <li>• вежливые, умелые, профессионалы своего дела</li>
+          <li>• выполняем проекты вовремя</li>
+          <li>• предоставляем ХХ гарантию на выполненные работы</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Название</h4>
+        <p>Профессиональная установка заборов. Качественные материалы, отличное исполнение и довольные клиенты!</p>
+      </div>
+      <div class="footer-col">
+        <h4>Наши услуги</h4>
+        <ul>
+          <li><a href="#services">Установка заборов</a></li>
+          <li><a href="#services">Ворота</a></li>
+          <li><a href="#services">Материалы</a></li>
+          <li><a href="#services">Ремонт заборов</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Наша команда</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#gallery">Наши работы</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">VK</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="tel:+79832047310">Позвонить</a></li>
+          <li><a href="#contact">Оставить заявку</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Название. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== GALLERY DATA =====
+    const galleryImages = [
+      { src: './static/img/gates/IMG-20240516-WA0094.jpg', category: 'gates', title: 'Cedar Privacy Fence', desc: '6ft cedar privacy fence with custom stain' },
+      { src: './static/img/gates/IMG_20250713_174243.jpg', category: 'gates', title: 'Cedar Privacy Fence', desc: '6ft cedar privacy fence with custom stain' },
+      { src: './static/img/gates/Screenshot_2025-06-19-07-32-30-380_com.miui.gallery-edit.jpg', category: 'gates', title: 'Cedar Privacy Fence', desc: '6ft cedar privacy fence with custom stain' },
+      { src: './static/img/eshta/IMG_20250713_174320.jpg', category: 'fences', title: '', desc: '' },
+      { src: './static/img/gates/Screenshot_2025-06-19-07-32-09-876_com.miui.gallery-edit.jpg', category: 'gates', title: '', desc: '' },
+      { src: './static/img/eshta/Screenshot_20260407_091809_Yandex Browser.jpg', category: 'fences', title: '', desc: '' },
+      { src: './static/img/ddd/IMG-20250527-WA0025.jpg', category: 'fences', title: '', desc: '' },
+      { src: './static/img/prof/IMG-20250520-WA0068.jpg', category: 'fences', title: '', desc: '' },
+      // { src: './static/img/', category: '', title: '', desc: '' },
+
+    ];
+
+    let currentImageIndex = 0;
+    let filteredImages = [...galleryImages];
+
+    // ===== MOBILE MENU =====
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    // ===== SCROLL FUNCTIONS =====
+    function scrollToContact() {
+      document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToCalculator() {
+      document.querySelector('#calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== PRICE CALCULATOR =====
+    function updateRangeValue() {
+      document.getElementById('linearLengthValue').textContent = document.getElementById('linearLength').value + ' м';
+    }
+
+    function calculatePrice() {
+      // Get values
+      const fenceType = document.getElementById('fenceType').value;
+      // const height = parseInt(document.getElementById('fenceHeight').value);
+      const linearLength = parseInt(document.getElementById('linearLength').value);
+      const numGates = parseInt(document.getElementById('numGates').value);
+      // const terrainMultiplier = parseFloat(document.getElementById('terrain').value);
+      const removeOld = parseInt(document.getElementById('removeOld').value);
+
+      // Base prices per foot (material + labor)
+      const prices = {
+        euro: { min: 4200, max: 4500 },
+        prof: { min: 3200, max: 3500 },
+        ddd: { min: 3000, max: 3500 },
+        rab: { min: 2400, max: 2500 },
+        rabeco: { min: 1900, max: 2000 }
+      };
+
+      const basePrice = prices[fenceType];
+
+      // Height adjustment (6ft is baseline)
+      // const heightMultiplier = height;
+
+      // Calculate base cost
+      const avgPricePerFoot = (basePrice.min + basePrice.max) / 2;
+      // let materialCost = linearLength * basePrice.min * heightMultiplier;
+      let materialCost = linearLength * basePrice.min;
+      // let laborCost = linearLength * (avgPricePerFoot - basePrice.min) * heightMultiplier;
+      // let laborCost = linearLength * (avgPricePerFoot - basePrice.min);
+
+      // Apply terrain multiplier
+      // materialCost *= terrainMultiplier;
+      // laborCost *= terrainMultiplier;
+
+      // Gates
+      const gatesCost = numGates * 1;
+
+      // Old fence removal
+      const additionalCost = linearLength * removeOld;
+
+      // Total
+      // const totalMin = (materialCost * 0.9) + (laborCost * 0.9) + gatesCost + additionalCost;
+      // const totalMax = (materialCost * 1.1) + (laborCost * 1.1) + gatesCost + additionalCost;
+      // const totalAvg = (totalMin + totalMax) / 2;
+      // const totalAvg = materialCost + laborCost + gatesCost + additionalCost;
+      const totalAvg = materialCost + gatesCost + additionalCost;
+
+      // Update display
+      document.getElementById('materialCost').textContent = Math.round(materialCost).toLocaleString() + '₽';
+      // document.getElementById('laborCost').textContent = Math.round(laborCost).toLocaleString() + '₽';
+      document.getElementById('gatesCost').textContent = gatesCost.toLocaleString() + '₽';
+      document.getElementById('additionalCost').textContent = additionalCost.toLocaleString() + '₽';
+      document.getElementById('finalTotal').textContent = Math.round(totalAvg).toLocaleString() + '₽';
+      document.getElementById('totalPrice').textContent = Math.round(totalAvg).toLocaleString() + '₽';
+    }
+
+    // ===== GALLERY FUNCTIONS =====
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+
+      filteredImages = filter === 'all'
+        ? [...galleryImages]
+        : galleryImages.filter(img => img.category === filter);
+
+      filteredImages.forEach((img, index) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item show animate';
+        item.innerHTML = `
+          <img src="${img.src}" alt="${img.title}" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>${img.title}</h4>
+            <p>${img.desc}</p>
+          </div>
+        `;
+        item.onclick = () => openLightbox(index);
+        grid.appendChild(item);
+      });
+    }
+
+    function filterGallery(category) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.includes('All'))) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Render filtered gallery
+      renderGallery(category);
+    }
+
+    // ===== LIGHTBOX FUNCTIONS =====
+    function openLightbox(index) {
+      currentImageIndex = index;
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      const counter = document.getElementById('lightboxCounter');
+
+      img.src = filteredImages[index].src;
+      caption.textContent = filteredImages[index].title + ' - ' + filteredImages[index].desc;
+      counter.textContent = `${index + 1} of ${filteredImages.length}`;
+
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function changeImage(direction) {
+      currentImageIndex += direction;
+
+      if (currentImageIndex < 0) currentImageIndex = filteredImages.length - 1;
+      if (currentImageIndex >= filteredImages.length) currentImageIndex = 0;
+
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      const counter = document.getElementById('lightboxCounter');
+
+      img.style.opacity = '0';
+      setTimeout(() => {
+        img.src = filteredImages[currentImageIndex].src;
+        caption.textContent = filteredImages[currentImageIndex].title + ' - ' + filteredImages[currentImageIndex].desc;
+        counter.textContent = `${currentImageIndex + 1} of ${filteredImages.length}`;
+        img.style.opacity = '1';
+      }, 200);
+    }
+
+    // Keyboard navigation for lightbox
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeImage(-1);
+      if (e.key === 'ArrowRight') changeImage(1);
+    });
+
+    // Close lightbox on background click
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+
+    // ===== FORM HANDLING =====
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+
+      alert(`Thank you, ${name}! 🎉\n\nWe've received your request for a free fence estimate. Our team will contact you at ${phone} within 1 business day.\n\n✅ Next: We'll schedule your free on-site consultation.`);
+
+      e.target.reset();
+    }
+
+    // ===== SCROLL ANIMATIONS & NAV =====
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize calculator
+      calculatePrice();
+
+      // Initialize gallery
+      renderGallery();
+
+      // Scroll animations
+      const animateElements = document.querySelectorAll('.animate');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      animateElements.forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('#navMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('navMenu').classList.remove('active');
+        });
+      });
+
+      // Active nav link on scroll
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').slice(1) === current) {
+            link.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
